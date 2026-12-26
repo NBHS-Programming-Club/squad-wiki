@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NBHS Programming Squad Game development guide: 2. Set up your workspace.">
-  <title>2. Set up your workspace | Game development | NBHS Programming Squad</title>
+  <meta name="description" content="NBHS Programming Squad Game development guide: resources and setup.">
+  <title>2. Resources and setup | Game development | NBHS Programming Squad</title>
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -26,34 +26,39 @@
       <p class="sidebar-title">Game development guide</p>
       <ul class="toc">
         <li><a href="../index.html">1. Start here</a></li>
-        <li><a class="active" href="index.html">2. Set up your workspace</a></li>
-        <li><a href="../foundations/index.html">3. Shared foundations</a></li>
-        <li class="sub"><a href="../foundations/index.html#workflow">Learning workflow</a></li>
-        <li class="sub"><a href="../foundations/index.html#git">Git and GitHub</a></li>
-        <li><a href="../pathway/index.html">4. The Game dev pathway</a></li>
-        <li><a href="../project/index.html">5. Build the final project</a></li>
-        <li><a href="../troubleshooting/index.html">6. Troubleshooting</a></li>
-        <li><a href="../glossary/index.html">7. Glossary and next steps</a></li>
+        <li><a class="active" href="index.html">2. Resources and setup</a></li>
+        <li><a href="../training/index.html">3. Training stage</a></li>
+        <li><a href="../on-stage/index.html">4. On stage</a></li>
+        <li><a href="../off-stage/index.html">5. Off stage</a></li>
+        <li><a href="../project/index.html">6. Projects and checkpoints</a></li>
+        <li><a href="../troubleshooting/index.html">7. Troubleshooting</a></li>
+        <li><a href="../glossary/index.html">8. Glossary</a></li>
         </ul>
     </aside>
     <main id="content">
-      <div class="breadcrumbs"><a href="../../index.html">Documentation</a> / <a href="../index.html">Game development</a> / 2. Set up your workspace</div>
-      <h2>2. Set up your workspace</h2>
-      <p class="section-intro">Install the shared tools first, then the tools for this pathway. If you are using a school computer, ask before installing software.</p>
-      <h3>Shared tools</h3>
+      <div class="breadcrumbs"><a href="../../index.html">Documentation</a> / <a href="../index.html">Game development</a> / 2. Resources and setup</div>
+      <h2>2. Resources and setup</h2>
+      <p class="section-intro">Install the tools below before beginning the Training stage. If you are using a school computer, ask a leader or teacher before installing software.</p>
+      <h3>Required tools</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>Tool</th><th>Purpose</th><th>Check</th></tr></thead>
         <tbody>
-          <tr><td>VS Code</td><td>Write and inspect source files.</td><td>Open it and create a plain text file.</td></tr>
-          <tr><td>Git</td><td>Record changes and move between versions.</td><td><code>git --version</code></td></tr>
-          <tr><td>GitHub account</td><td>Store code and share work.</td><td>Sign in at <a href="https://github.com">github.com</a>.</td></tr>
-          <tr><td>Terminal</td><td>Run programs and tools directly.</td><td><code>echo hello</code></td></tr>
+          <tr><td><a href="https://godotengine.org/download">Godot 4.8</a></td><td>Create and run 2D and 3D games.</td><td>Open the Project Manager and create a 2D project.</td></tr>
+          <tr><td>VS Code</td><td>View Git diffs and edit project files.</td><td>Open a project folder in VS Code.</td></tr>
+          <tr><td>Git</td><td>Record changes and move between working versions.</td><td><code>git --version</code></td></tr>
+          <tr><td>GitHub account</td><td>Store and share repositories.</td><td>Sign in and create a test repository.</td></tr>
+          <tr><td>Image editor</td><td>Make sprites and interface art.</td><td>LibreSprite, Piskel or Krita can export PNG files.</td></tr>
         </tbody>
       </table></div>
-      <h3>Game development tools</h3>
+      <h3>Optional resources</h3>
       <div class="table-wrap"><table>
-        <thead><tr><th>Tool</th><th>Purpose</th><th>Check</th></tr></thead>
-        <tbody><tr><td>Godot 4</td><td>The game engine used throughout this pathway.</td><td>Open the editor and create a 2D project.</td></tr><tr><td>Image editor</td><td>Make or adjust simple sprites and UI art.</td><td>Export a small PNG and import it into Godot.</td></tr></tbody>
+        <thead><tr><th>Resource</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://docs.godotengine.org/">Godot documentation</a></td><td>Look up nodes, functions and menu options.</td></tr>
+          <tr><td><a href="https://sfxr.me/">jsfxr</a></td><td>Generate retro sound effects.</td></tr>
+          <tr><td><a href="https://www.beepbox.co/">BeepBox</a></td><td>Create and export simple music loops.</td></tr>
+          <tr><td><a href="https://itch.io/">itch.io</a></td><td>Publish and share game builds.</td></tr>
+        </tbody>
       </table></div>
       <div class="callout warning"><strong>Tool problem?</strong> Record the operating system, tool version, command you ran, and complete error message. Avoid copying a random command from a forum until you understand what it changes.</div>
       <h3>Create a project folder</h3>
@@ -62,7 +67,7 @@ cd programming-squad
 mkdir exercises final-project
 git init</code></pre>
       <p>Use a separate repository for your final project when you are ready. Keep the repository name short, use a README, and never commit passwords, API keys, or private personal data.</p>
-      <nav class="pager" aria-label="Page navigation"><a class="prev" href="../index.html"><small>Previous</small>1. Start here</a><a class="next" href="../foundations/index.html"><small>Next</small>3. Shared foundations</a></nav>
+      <nav class="pager" aria-label="Page navigation"><a class="prev" href="../index.html"><small>Previous</small>1. Start here</a><a class="next" href="../training/index.html"><small>Next</small>3. Training stage</a></nav>
       <p class="footer">NBHS Programming Squad documentation · Game development guide · Keep this guide close to your repository README and update it when the squad's tools or workflow change.</p>
     </main>
   </div>

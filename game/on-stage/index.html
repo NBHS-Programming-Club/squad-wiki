@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On stage | Game development | NBHS Programming Squad</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">&lt;/&gt;</span><span>NBHS Programming Squad</span></a>
+    <nav class="focus-switch" aria-label="Focus areas"><a href="../../ml/index.html">ML &amp; AI</a><a class="current" href="../index.html">Game dev</a><a href="../../informatics/index.html">Informatics</a><a href="../../web/index.html">Web dev</a></nav>
+    <button class="menu" aria-label="Toggle table of contents" aria-expanded="false">&#9776;</button>
+  </div></header>
+  <div class="layout" id="top">
+    <aside class="sidebar" aria-label="Documentation navigation">
+      <p class="sidebar-title">Game development guide</p>
+      <ul class="toc">
+        <li><a href="../index.html">1. Start here</a></li><li><a href="../setup/index.html">2. Resources and setup</a></li><li><a href="../training/index.html">3. Training stage</a></li><li><a class="active" href="index.html">4. On stage</a></li><li><a href="../off-stage/index.html">5. Off stage</a></li><li><a href="../project/index.html">6. Projects and checkpoints</a></li><li><a href="../troubleshooting/index.html">7. Troubleshooting</a></li><li><a href="../glossary/index.html">8. Glossary</a></li>
+      </ul>
+    </aside>
+    <main id="content">
+      <div class="breadcrumbs"><a href="../../index.html">Documentation</a> / <a href="../index.html">Game development</a> / On stage</div>
+      <p class="eyebrow">Term 3 · GMTK Game Jam 2027</p>
+      <h1>Game Development: On stage</h1>
+      <p class="lead">On Stage is Term 3. Everything here aims at one result: the best entry you can make in <a href="https://itch.io/jam/gmtk-2027">GMTK Game Jam 2027</a>.</p>
+
+      <h2>The competition</h2>
+      <h3>Rules</h3>
+      <p>Checked against the jam page on 26 December 2026. Read the page again in Week 1, because rules can change.</p>
+      <div class="table-wrap"><table><thead><tr><th>Item</th><th>Rule</th></tr></thead><tbody>
+        <tr><td>Submission window</td><td>11 August 17:00 to 15 August 17:00, 2027, as listed on the page</td></tr>
+        <tr><td>Entry</td><td>Free, any engine, no team size limit; you may join more than one team</td></tr>
+        <tr><td>Age</td><td>Under 13s need a parent or guardian to upload</td></tr>
+        <tr><td>Timing</td><td>Start only when the theme is revealed. Make nothing specific to the jam beforehand</td></tr>
+        <tr><td>Existing material</td><td>Code and assets you have the rights to may be used</td></tr>
+        <tr><td>Platform</td><td>A Windows version, as a browser build or download, playable with keyboard and mouse only</td></tr>
+        <tr><td>Hosting</td><td>Upload to itch.io itself, up to 1 GB, no links to other hosts</td></tr>
+        <tr><td>AI</td><td>No generative AI art or audio, including the thumbnail</td></tr>
+        <tr><td>Content</td><td>Roughly PEGI 16 or below. This course keeps it school suitable</td></tr>
+        <tr><td>Price</td><td>Voters must play for free</td></tr>
+        <tr><td>After deadline</td><td>Uploads lock during voting</td></tr>
+      </tbody></table></div>
+      <p><strong>Sydney time.</strong> If the listed times are UTC, the jam runs from about 3 am Thursday 12 August to 3 am Monday 16 August in Sydney (Term 3, Week 4). Confirm with the countdown on the page. Treat Sunday 9 pm as your deadline.</p>
+
+      <h3>Judging</h3>
+      <p>Players in the jam rate games in five categories. There is no combined overall ranking, so a team can aim to rank highly in particular ones.</p>
+      <div class="table-wrap"><table><thead><tr><th>Category</th><th>What raters notice</th><th>How to score well</th></tr></thead><tbody>
+        <tr><td>Enjoyment</td><td>Does it feel good in the first minute?</td><td>Tight controls, instant restart, fair difficulty</td></tr>
+        <tr><td>Creativity</td><td>A twist they have not seen</td><td>Reject your first three ideas; let the theme change a rule</td></tr>
+        <tr><td>Narrative</td><td>A sense of who, why and what happens</td><td>A small story told through play, a clear ending</td></tr>
+        <tr><td>Artwork</td><td>A consistent look</td><td>Small palette, one style, readable shapes</td></tr>
+        <tr><td>Audio</td><td>Sounds that fit and respond</td><td>A sound for every action, one good music loop</td></tr>
+      </tbody></table></div>
+      <p>After the jam, Mark Brown of Game Maker's Toolkit also picks favourites for a video.</p>
+      <div class="callout"><strong>Strategy:</strong> be good at everything basic, then excellent at Enjoyment and Creativity plus one of the other three, matched to your team's strongest member.</div>
+
+      <h2>Week 1: Teams, roles and tools</h2>
+      <p><strong>Goals:</strong> form teams of 3 or 4 and set up shared projects.</p>
+      <div class="table-wrap"><table><thead><tr><th>Role</th><th>Before the jam</th><th>During the jam</th></tr></thead><tbody>
+        <tr><td>Lead programmer</td><td>Practise movement and state code</td><td>Core mechanic, builds</td></tr>
+        <tr><td>Designer and programmer</td><td>Study jam games</td><td>Levels, menus, tuning</td></tr>
+        <tr><td>Artist</td><td>Daily sprite practice</td><td>All visuals, itch page art</td></tr>
+        <tr><td>Audio and writer</td><td>Practise BeepBox and jsfxr</td><td>Music, effects, story, description</td></tr>
+      </tbody></table></div>
+      <p>One person is also <strong>producer</strong>: keeps time, keeps the task list and calls cuts.</p>
+      <p><strong>Team agreement</strong> (write and sign): hours each person can give, sleep times, how you decide disagreements (vote, producer breaks ties), and that anyone may say stop.</p>
+      <ol class="steps"><li>Everyone installs the same Godot version. Do not upgrade during the jam.</li><li>Make one practice repository. Each person clones, commits and pushes.</li><li>Resolve one merge conflict on purpose so the first is not during the jam.</li><li>Make a shared task board with To do, Doing and Done columns.</li><li>Create itch.io accounts with adult permission. Add teammates as contributors on the submission.</li></ol>
+
+      <h2>Week 2: Scoping and ideas</h2>
+      <p><strong>Goals:</strong> turn a theme into a game you can finish.</p>
+      <p><strong>Scope</strong> is the most common reason jam games fail. A good jam game is one mechanic, explored well, in 3 to 10 minutes of play.</p>
+      <ol class="steps"><li>List every meaning of the theme.</li><li>Each person writes five ideas as: the player ___ to ___, but ___.</li><li>Cross out the three most obvious ideas.</li><li>Score the rest.</li><li>Paper test the best one.</li></ol>
+      <div class="table-wrap"><table><thead><tr><th>Question</th><th>Score 1 to 5</th></tr></thead><tbody><tr><td>Can we build the core in 6 hours?</td><td></td></tr><tr><td>Is the theme in the rules, not only the title?</td><td></td></tr><tr><td>Can it be understood without a manual?</td><td></td></tr><tr><td>Does it give at least 8 level ideas?</td><td></td></tr><tr><td>Are we excited?</td><td></td></tr></tbody></table></div>
+      <p>Past themes to practise with: Count Down (2026), Loop (2025), Built to Scale (2024), Roles Reversed (2023).</p>
+      <p><strong>Cut list.</strong> Write features in three columns: <strong>Must</strong> (no game without it), <strong>Should</strong>, <strong>Could</strong>. Nothing from Should is started until every Must works.</p>
+      <p><strong>One page design:</strong> title, one sentence pitch, core loop, controls, win and lose, art style with palette, sound list, level list and cut list.</p>
+
+      <h2>Week 3: Practice jam 1</h2>
+      <p><strong>Goals:</strong> make a finished game in 4 hours, after school or across two sessions. Theme chosen by the leader from a hat.</p>
+      <div class="table-wrap"><table><thead><tr><th>Time</th><th>Task</th></tr></thead><tbody><tr><td>0:00 to 0:30</td><td>Ideas, one page design</td></tr><tr><td>0:30 to 1:30</td><td>Core mechanic with squares</td></tr><tr><td>1:30 to 2:00</td><td>Playtest. Change or cut</td></tr><tr><td>2:00 to 3:00</td><td>Art, sound, levels</td></tr><tr><td>3:00 to 3:30</td><td>Menu, ending, first export</td></tr><tr><td>3:30 to 4:00</td><td>Upload to a draft page and test</td></tr></tbody></table></div>
+      <p><strong>Review:</strong> answer what you finished, what took longest and what you will stop doing. Write the answers into your team file.</p>
+
+      <h2>Week 4: Jam kit, then the jam</h2>
+      <h3>Jam kit</h3>
+      <p>Prepare general tools, not a themed game. The rules allow code and assets you have rights to. Keep nothing themed.</p>
+      <ul><li>Title, pause, settings and credits screens.</li><li>Scene transition and audio manager autoloads.</li><li>Screen shake and a flash shader.</li><li>A basic player controller, platform and top down.</li><li>Export presets for Web and Windows.</li><li>A <code>.gitignore</code> and a licence file listing third-party assets.</li></ul>
+
+      <h3>Hour by hour plan</h3>
+      <p>Sydney times assume a 3 am Thursday start. Adjust to the real countdown. Sleep and school come first. Total working time is about 30 hours per person.</p>
+      <div class="table-wrap"><table><thead><tr><th>When</th><th>Task</th><th>Done when</th></tr></thead><tbody>
+        <tr><td>Thu 6:30 am</td><td>Read theme, everyone notes meanings</td><td>List shared</td></tr><tr><td>Thu 3:30 to 5:00 pm</td><td>Idea method, pick one, design page</td><td>Cut list agreed</td></tr><tr><td>Thu 5:00 to 8:00 pm</td><td>Core mechanic in squares; art style test</td><td>You can move and do the main action</td></tr><tr><td>Thu 8:00 pm</td><td>First web export uploaded to a draft page</td><td>It runs in a browser</td></tr><tr><td>Fri 3:30 to 6:00 pm</td><td>Win, lose, restart; first 3 levels</td><td>A full loop works</td></tr><tr><td>Fri 6:00 pm</td><td>Playtest 1 with someone outside the team</td><td>Notes written</td></tr><tr><td>Fri 7:00 to 10:00 pm</td><td>Fix controls; player art; first effects</td><td>Feels good</td></tr><tr><td>Sat 9 am to 12</td><td>Levels 4 to 8; tiles; music</td><td>All Musts done</td></tr><tr><td>Sat 12 to 1</td><td>Lunch, away from screens</td><td></td></tr><tr><td>Sat 1 to 4</td><td>Story beats, interface, animation</td><td>Playable start to end</td></tr><tr><td>Sat 4 pm</td><td>Playtest 2 with two people</td><td>Top 5 problems listed</td></tr><tr><td>Sat 5 to 9</td><td>Fix them; juice; sounds</td><td>No confusion in first minute</td></tr><tr><td>Sun 9 am</td><td><strong>Feature freeze:</strong> no new features</td><td></td></tr><tr><td>Sun 9 to 1</td><td>Bugs, difficulty, ending, credits</td><td>No known crashes</td></tr><tr><td>Sun 1 to 4</td><td>Cover image, screenshots, description, builds</td><td>Page complete</td></tr><tr><td>Sun 5 pm</td><td>Submit a working version</td><td>Visible on jam page</td></tr><tr><td>Sun 5 to 9</td><td>Critical fixes only, re-test each upload</td><td>Final by 9 pm</td></tr><tr><td>Sun 9 pm</td><td>Stop. Sleep</td><td></td></tr>
+      </tbody></table></div>
+
+      <h3>When things go wrong</h3>
+      <div class="table-wrap"><table><thead><tr><th>Problem</th><th>Action</th></tr></thead><tbody><tr><td>Core mechanic is not fun by Thursday night</td><td>Change one rule; if still dull by Friday 5 pm, pivot to idea 2</td></tr><tr><td>Merge conflict in a scene</td><td>Keep one version, redo the smaller change by hand</td></tr><tr><td>Web build fails</td><td>Check the Output panel, check file name capitals, upload Windows build so you have something</td></tr><tr><td>A member is absent</td><td>Cut their Should items</td></tr><tr><td>Behind schedule</td><td>Cut levels, not polish on the first level</td></tr></tbody></table></div>
+
+      <h3>Submission checklist</h3>
+      <div class="checklist"><div class="check">Starts to a title screen and can be completed.</div><div class="check">Controls shown on screen; keyboard and mouse only.</div><div class="check">Restart and mute work.</div><div class="check">Theme is obvious within one minute.</div><div class="check">Web build tested in two browsers; Windows zip tested on a second computer.</div><div class="check">No generative AI art or audio anywhere, including the cover.</div><div class="check">Every outside asset credited with its licence.</div><div class="check">Cover image, 3 screenshots, short description, controls and team credit.</div><div class="check">Submitted to the jam, not only published on itch.io.</div></div>
+
+      <h2>Weeks 5-10: Ratings, study, practice and showcase</h2>
+      <h3>Week 5: Ratings and feedback</h3>
+      <p>More people rate games from teams who play and comment on others. Each member plays and rates at least 10 games. Leave a comment with one specific strength and one suggestion. Reply politely to comments on your game. Do not ask for high scores or trade ratings. Ask people to play. Record every piece of feedback in a table with its category.</p>
+      <p>Writing feedback: say what you experienced, not what they should feel. Good: I missed the jump in room 3 because the spikes matched the wall. Weak: the art is bad.</p>
+      <h3>Week 6: Study the best entries</h3>
+      <p>Open the results and play the top entries in each category. Record seconds until playing, how controls were taught, the one mechanic, theme use, best feedback effect, length and what you would cut. Rebuild one admired mechanic in 90 minutes using your own art.</p>
+      <h3>Week 7: Practice jam 2</h3>
+      <p>Fix the weaknesses the real jam showed. Run a 6-hour jam with one extra rule chosen from your lowest category: Enjoyment: spend the last 2 hours only on controls and feedback; Creativity: the theme must change a core rule; Narrative: tell a story with no text boxes; Artwork: four colours only; Audio: every sound recorded by you.</p>
+      <h3>Week 8: Polish masterclass</h3>
+      <p>Add input buffering, heavier fall than rise, a camera that looks slightly ahead, a damage flash, growing hover buttons, transitions and an ending screen showing time and deaths.</p>
+      <h3>Week 9: Portfolio page</h3>
+      <p>Write one page: what the game is, a short clip or GIF, your own role, one hard problem and how you solved it, what you would change, and a link to play. State who did what. Get adult approval before making it public.</p>
+      <h3>Week 10: Showcase</h3>
+      <p>Set up a station. Other groups play without instruction. Give a 3-minute talk covering the idea, one cut feature and one lesson. Make final edits based on feedback.</p>
+
+      <nav class="pager" aria-label="Page navigation"><a class="prev" href="../training/index.html"><small>Previous</small>3. Training stage</a><a class="next" href="../off-stage/index.html"><small>Next</small>5. Off stage</a></nav>
+      <p class="footer">NBHS Programming Squad documentation · Game development · On stage</p>
+    </main>
+  </div>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
