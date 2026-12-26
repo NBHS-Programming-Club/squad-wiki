@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Godot and GDScript training for the Normanhurst Programming Squad.">
+  <title>Training stage | Game development | NBHS Programming Squad</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-mark">&lt;/&gt;</span><span>NBHS Programming Squad</span></a>
+      <nav class="focus-switch" aria-label="Focus areas">
+        <a href="../../ml/index.html">ML &amp; AI</a><a class="current" href="../index.html">Game dev</a><a href="../../informatics/index.html">Informatics</a><a href="../../web/index.html">Web dev</a>
+      </nav>
+      <button class="menu" aria-label="Toggle table of contents" aria-expanded="false">&#9776;</button>
+    </div>
+  </header>
+  <div class="layout" id="top">
+    <aside class="sidebar" aria-label="Documentation navigation">
+      <p class="sidebar-title">Game development guide</p>
+      <ul class="toc">
+        <li><a href="../index.html">1. Start here</a></li>
+        <li><a href="../setup/index.html">2. Resources and setup</a></li>
+        <li><a class="active" href="index.html">3. Training stage</a></li>
+        <li class="sub"><a href="#module-1">Module 1: Weeks 1-5</a></li>
+        <li class="sub"><a href="#module-2">Module 2: Weeks 6-10</a></li>
+        <li class="sub"><a href="#module-3">Module 3: Weeks 11-15</a></li>
+        <li class="sub"><a href="#module-4">Module 4: Weeks 16-20</a></li>
+        <li><a href="../on-stage/index.html">4. On stage</a></li>
+        <li><a href="../off-stage/index.html">5. Off stage</a></li>
+        <li><a href="../project/index.html">6. Projects and checkpoints</a></li>
+        <li><a href="../troubleshooting/index.html">7. Troubleshooting</a></li>
+        <li><a href="../glossary/index.html">8. Glossary</a></li>
+      </ul>
+    </aside>
+    <main id="content">
+      <div class="breadcrumbs"><a href="../../index.html">Documentation</a> / <a href="../index.html">Game development</a> / Training stage</div>
+      <p class="eyebrow">Terms 1 and 2 · Twenty weekly sessions</p>
+      <h1>Training stage</h1>
+      <p class="lead">You need no prior experience. By the end of Training, you can design, build, polish and publish a complete 2D game.</p>
+      <div class="callout"><strong>Weekly structure:</strong> every session includes goals, an explanation, steps, common mistakes, activities and a self check. Godot 4.8 is used throughout. Search the <a href="https://docs.godotengine.org/">Godot documentation</a> when a menu name differs from a version.</div>
+
+      <h2 id="module-1">Module 1: Getting started (Weeks 1-5)</h2>
+
+      <h3 id="week-1">Week 1: Computers, files and installing Godot</h3>
+      <p><strong>Goals:</strong> install Godot, create a project and understand project files.</p>
+      <p>A <strong>file</strong> is a saved item. A <strong>folder</strong> contains files and folders. A <strong>file extension</strong> shows the file type: <code>.png</code> is a picture, <code>.gd</code> is GDScript and <code>.tscn</code> is a Godot scene. A <strong>file path</strong> is the address of a file, such as <code>Documents/games/first/player.gd</code>. An <strong>engine</strong> provides drawing, sound, input and physics; you supply art and rules.</p>
+      <ol class="steps">
+        <li>Show filename extensions in File Explorer or Finder.</li>
+        <li>Create <code>Documents/games</code>. Do not keep projects in Downloads or inside zip files.</li>
+        <li>Download Godot's standard version. Choose the <strong>.NET version</strong> only for C#.</li>
+        <li>Extract the archive, open the Project Manager and create a project named <code>week01</code> using the Compatibility renderer.</li>
+        <li>Press F5. A main scene has not been selected yet, so close the prompt.</li>
+      </ol>
+      <div class="table-wrap"><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td>Ctrl + S</td><td>Save the scene or script</td></tr><tr><td>F5</td><td>Run the whole project</td></tr><tr><td>F6</td><td>Run the open scene</td></tr><tr><td>F8</td><td>Stop the running game</td></tr><tr><td>Ctrl + Z</td><td>Undo</td></tr></tbody></table></div>
+      <p><strong>C# note:</strong> install the .NET SDK 10 or newer for Godot 4.8. This course teaches GDScript first because C# projects have web-export limitations.</p>
+      <div class="callout warning"><strong>Common mistake:</strong> if the project is missing next week, it was likely saved in a temporary location. Keep projects in <code>Documents/games</code> and use Git.</div>
+
+      <h3 id="week-2">Week 2: The editor, nodes and scenes</h3>
+      <p>A <strong>node</strong> is a building block with one job. A <code>Sprite2D</code> shows a picture; a <code>Label</code> shows text; a <code>Node2D</code> is a position and container. Nodes form a tree: the top is the root, children sit inside parents, and moving a parent moves its children.</p>
+      <p>A <strong>scene</strong> is a node tree saved as a <code>.tscn</code> file. Scenes can be instances of levels, coins or characters and placed inside other scenes.</p>
+      <ol class="steps">
+        <li>Add a 2D Scene and rename the root <code>Main</code>.</li>
+        <li>Add a <code>Sprite2D</code> and drag <code>icon.svg</code> into its Texture.</li>
+        <li>Set Transform Position to <code>(576, 324)</code> in the default 1152 by 648 window.</li>
+        <li>Add a <code>Label</code> containing your team name.</li>
+        <li>Save the scene as <code>main.tscn</code>, press F5 and select <strong>Select Current</strong>.</li>
+      </ol>
+      <p><strong>Screen coordinates:</strong> x increases to the right and y increases downwards. <code>(0, 0)</code> is the top-left corner.</p>
+
+      <h3 id="week-3">Week 3: Your first script</h3>
+      <p>A <strong>script</strong> is a list of instructions for a node. Add GDScript to <code>Main</code>, then start with:</p>
+      <pre><code>extends Node2D
+
+var score = 0
+
+func _ready():
+	score += 5
+	print("Score: ", score)</code></pre>
+      <p><code>_ready</code> runs once when the node enters the scene. <code>print</code> writes to the Output panel. GDScript uses indentation and Tab to show which lines belong to a function. Use <code>snake_case</code> names; capital letters matter.</p>
+      <p><strong>C#:</strong> statements end with semicolons and blocks use braces. <code>GD.Print("Hello");</code> prints to the Output panel.</p>
+
+      <h3 id="week-4">Week 4: Types, maths and movement</h3>
+      <p>Main types are <code>int</code>, <code>float</code>, <code>String</code>, <code>bool</code> and <code>Vector2</code>. Integer division discards the fraction: <code>7 / 2</code> is <code>3</code>, while <code>7.0 / 2</code> is <code>3.5</code>. A <strong>game loop</strong> repeats input, updates and drawing. Godot calls <code>_process</code> every frame.</p>
+      <pre><code>extends Sprite2D
+
+@export var speed: float = 200.0
+
+func _process(delta):
+	position.x += speed * delta
+	rotation += 2.0 * delta
+
+	if position.x &gt; 1152:
+		position.x = 0</code></pre>
+      <p><code>delta</code> is seconds since the previous frame. Multiplying speed by delta gives movement per second on both fast and slow computers. <code>@export</code> lets you tune the value in the Inspector.</p>
+
+      <h3 id="week-5">Week 5: Input and decisions</h3>
+      <p>Use <code>==</code> to compare values and <code>=</code> to assign them. Add named Input Map actions for left, right, up and down, then read them in code:</p>
+      <pre><code>func _process(delta):
+	var direction = Input.get_vector(
+		"move_left", "move_right", "move_up", "move_down")
+	position += direction * speed * delta
+	position = position.clamp(Vector2.ZERO, get_viewport_rect().size)</code></pre>
+      <p><code>is_action_pressed</code> is true while held. <code>is_action_just_pressed</code> is true once on the key-down frame, so it is useful for jumping and shooting. <code>clamp</code> keeps a value inside minimum and maximum limits.</p>
+
+      <h2 id="module-2">Module 2: Programming and physics (Weeks 6-10)</h2>
+
+      <h3 id="week-6">Week 6: Functions, loops and collections</h3>
+      <p>A <strong>function</strong> names a job. <strong>Parameters</strong> are input names in the definition; <strong>arguments</strong> are values passed to it.</p>
+      <pre><code>func heal(amount):
+	health = min(health + amount, max_health)
+
+var items = ["key", "map"]
+items.append("torch")
+for item in items:
+	print(item)</code></pre>
+      <p>A while loop repeats until a condition changes; make sure the condition will become false. An array is ordered and starts at index 0. A dictionary maps keys to values: <code>prices["sword"]</code>.</p>
+      <p><strong>Challenge:</strong> make 100 random star points, draw them in <code>_draw()</code>, then move and redraw them every frame.</p>
+
+      <h3 id="week-7">Week 7: Physics bodies and collisions</h3>
+      <p>Use a <code>CharacterBody2D</code> for a player or enemy controlled by code. Use <code>StaticBody2D</code> for walls, <code>RigidBody2D</code> for physics-controlled objects and <code>Area2D</code> for pickups and triggers. Every body needs a correctly sized <code>CollisionShape2D</code>.</p>
+      <pre><code>extends CharacterBody2D
+
+func _physics_process(delta):
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	var direction = Input.get_axis("move_left", "move_right")
+	velocity.x = direction * 300.0
+
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = -450.0
+
+	move_and_slide()</code></pre>
+      <p><code>_physics_process</code> runs at a fixed simulation rate. <code>velocity</code> is pixels per second and <code>move_and_slide</code> applies it, so do not multiply it by delta again.</p>
+      <p>A body's <strong>layer</strong> says what it is. Its <strong>mask</strong> says what it detects. Name physics layers world, player, enemy and pickup.</p>
+
+      <h3 id="week-8">Week 8: Signals and pickups</h3>
+      <p>A <strong>signal</strong> is a message. A node emits it and other nodes connect functions to respond. The sender does not need to know who is listening.</p>
+      <pre><code>extends Area2D
+
+signal collected(value)
+
+func _on_body_entered(body):
+	if body.is_in_group("player"):
+		collected.emit(1)
+		queue_free()</code></pre>
+      <p><code>queue_free</code> deletes a node safely at the end of the frame. Put coins under a <code>Node2D</code> named <code>Coins</code>, connect each <code>collected</code> signal to the level and show the score in a <code>CanvasLayer</code>. Follow the rule: call down and signal up.</p>
+
+      <h3 id="week-9">Week 9: Instancing, spawning and timers</h3>
+      <p>An instanced scene is a copy made from a saved scene template.</p>
+      <pre><code>const ROCK = preload("res://rock.tscn")
+
+func spawn_rock():
+	var rock = ROCK.instantiate()
+	rock.position = Vector2(randf_range(40, 1112), -40)
+	add_child(rock)</code></pre>
+      <p><code>res://</code> means the project folder. Add a Timer and call <code>spawn_rock()</code> on <code>timeout</code>. Free objects that leave the screen to prevent memory and slowdown.</p>
+
+      <h3 id="week-10">Week 10: Project 1 - Star Catcher</h3>
+      <p>Build a game where a player catches stars, avoids rocks and has three lives. Include a score, lives, game-over label and restart.</p>
+      <ol class="steps">
+        <li>Create a 720 by 900 project and implement left/right movement in an <code>Area2D</code> player.</li>
+        <li>Create a falling object scene with an exported <code>is_star</code> boolean.</li>
+        <li>Spawn stars and rocks from a Timer.</li>
+        <li>Connect faller signals to the score and lives functions.</li>
+        <li>Add game over and reload the scene when the player presses <code>ui_accept</code>.</li>
+        <li>Add a <code>.gitignore</code> containing <code>.godot/</code>, commit and tag it as your first checkpoint.</li>
+      </ol>
+      <div class="callout success"><strong>Checkpoint 1 pass:</strong> a new player can understand the goal without explanation, start, lose and restart.</div>
+
+      <h2 id="module-3">Module 3: Art, animation, levels, interface and sound (Weeks 11-15)</h2>
+
+      <h3 id="week-11">Week 11: Pixel art and sprites</h3>
+      <p>Pixel art is drawn at a small size and shown larger. Free tools include LibreSprite, Piskel and Krita.</p>
+      <ol class="steps">
+        <li>Choose a tile size and a small palette.</li>
+        <li>Draw the silhouette first, then fill base colours and directional shading.</li>
+        <li>Export transparent PNG art into an <code>art</code> folder.</li>
+        <li>Set Default Texture Filter to <strong>Nearest</strong> so pixels stay crisp.</li>
+      </ol>
+      <p>A <strong>sprite sheet</strong> contains many animation frames in a grid. Keep important objects brighter than the background.</p>
+
+      <h3 id="week-12">Week 12: Animation and tweens</h3>
+      <p>Replace a <code>Sprite2D</code> with <code>AnimatedSprite2D</code> and create idle, run and jump animations. Use <code>@onready</code> to retrieve the node after children exist.</p>
+      <pre><code>@onready var anim = $AnimatedSprite2D
+
+func update_animation():
+	if not is_on_floor():
+		anim.play("jump")
+	elif velocity.x != 0:
+		anim.play("run")
+	else:
+		anim.play("idle")</code></pre>
+      <p>Use <strong>AnimationPlayer</strong> for property animation and cutscenes, and <strong>Tweens</strong> for short code-driven effects. Tween steps run in sequence: grow, fade and then delete. Anticipation, squash and stretch, easing and clear state changes make movement feel better.</p>
+
+      <h3 id="week-13">Week 13: Tilemaps, cameras and level design</h3>
+      <p>Paint repeated art with a <code>TileMapLayer</code>. Add a physics layer to solid tiles and paint the collision polygons. Use a second layer for decoration. Limit the Camera2D to the level and enable position smoothing.</p>
+      <p>Design in four stages: <strong>Introduce</strong> a mechanic safely, <strong>Develop</strong> it with more challenge, <strong>Twist</strong> it by combining or reversing the mechanic, then <strong>Conclude</strong> with a short test and reward. Greybox a level with plain shapes, play it and add art only after it is fun. Put a checkpoint before hard sections and make restart instant.</p>
+
+      <h3 id="week-14">Week 14: Menus and interface</h3>
+      <p>Interface uses Control nodes. Containers arrange children: <code>VBoxContainer</code>, <code>HBoxContainer</code>, <code>MarginContainer</code> and <code>CenterContainer</code>. Anchors keep controls attached to screen regions at different resolutions.</p>
+      <pre><code># Title button
+get_tree().change_scene_to_file("res://level_1.tscn")
+
+# Pause menu
+visible = not visible
+get_tree().paused = visible</code></pre>
+      <p>Set a pause menu's Process Mode to <strong>Always</strong>. Give the Play button focus for keyboard navigation and make the interface readable without relying on colour alone.</p>
+
+      <h3 id="week-15">Week 15: Sound and music</h3>
+      <p>Use <code>.wav</code> for short effects and <code>.ogg</code> for music. Create effects with jsfxr or Audacity and music with BeepBox or a licensed audio tool. An <code>AudioStreamPlayer</code> plays sound; <code>AudioStreamPlayer2D</code> makes it positional.</p>
+      <pre><code>$JumpSound.pitch_scale = randf_range(0.9, 1.1)
+$JumpSound.play()</code></pre>
+      <p>Add <code>Music</code> and <code>SFX</code> buses. Convert linear slider values to decibels with <code>linear_to_db(value)</code>. Browsers may block autoplay until a player presses a menu button.</p>
+
+      <h2 id="module-4">Module 4: Building complete games (Weeks 16-20)</h2>
+
+      <h3 id="week-16">Week 16: Game state, autoloads and saving</h3>
+      <p>An <strong>autoload</strong> is a script loaded once and kept between scenes. Create <code>game.gd</code>, extend <code>Node</code>, and register it in Project Settings as <code>Game</code>.</p>
+      <pre><code>var score: int = 0
+var level: int = 1
+
+func next_level():
+	level += 1
+	get_tree().change_scene_to_file.call_deferred(
+		"res://level_%d.tscn" % level)</code></pre>
+      <p>Save JSON data under <code>user://save.json</code>. Validate loaded values because saves can be damaged or edited. Use Resources for data shared across many enemies: health, speed and other exported properties can vary in <code>.tres</code> files.</p>
+
+      <h3 id="week-17">Week 17: Enemies and state machines</h3>
+      <p>A <strong>state machine</strong> ensures an enemy does one clear type of behaviour at a time. Common states are patrol, chase and attack.</p>
+      <pre><code>enum State { PATROL, CHASE, ATTACK }
+var state: State = State.PATROL
+
+func _physics_process(delta):
+	var dist = global_position.distance_to(
+		player.global_position)
+	match state:
+		State.PATROL:
+			patrol(dist)
+		State.CHASE:
+			chase(dist)
+		State.ATTACK:
+			attack()</code></pre>
+      <p>Use separate distances to enter and leave chase so the enemy does not flicker. Give attacks a wind-up, put hits in a shared <code>hurt(amount)</code> method and add invincibility time after damage.</p>
+
+      <h3 id="week-18">Week 18: Debugging and organising code</h3>
+      <ol class="steps">
+        <li>Reproduce the bug and write exact steps.</li>
+        <li>Read the first error and line number.</li>
+        <li>State expected and actual behaviour.</li>
+        <li>Guess one cause and test it with one change.</li>
+        <li>Check that the fix did not break another path.</li>
+      </ol>
+      <p>Use <code>print()</code>, breakpoints, the Remote Scene Tree, Visible Collision Shapes and Debugger monitors. Organise by feature: <code>player/</code>, <code>enemies/</code>, <code>levels/</code>, <code>ui/</code> and <code>audio/</code>. Keep scripts focused and use exported variables instead of unexplained numbers.</p>
+
+      <h3 id="week-19">Week 19: Game design, polish, playtesting and export</h3>
+      <p>The <strong>core loop</strong> is the repeated action that makes the game feel like itself. A clear goal, meaningful choices, rising challenge and feedback keep players engaged. Polish can include screen shake, hit stop, particles, button motion and transitions.</p>
+      <pre><code># Tiny hit stop
+Engine.time_scale = 0.05
+await get_tree().create_timer(0.08, true, false, true).timeout
+Engine.time_scale = 1.0</code></pre>
+      <p>During playtesting, say only “play this and think aloud.” Do not explain or interrupt. Fix the problems shared by several players first. Export using Editor, Manage Export Templates, then Project, Export. For web, export <code>index.html</code> and zip the folder's contents.</p>
+
+      <h3 id="week-20">Week 20: Project 3 - a full platformer</h3>
+      <p>Projects 1 and 2 are Star Catcher and your enemy level. Work in pairs or groups of three and finish a complete platformer.</p>
+      <div class="table-wrap"><table><thead><tr><th>Required feature</th><th>Evidence</th></tr></thead><tbody>
+        <tr><td>Title, pause and win screens</td><td>The player can start, pause and finish.</td></tr>
+        <tr><td>Animated character</td><td>Idle, run and jump states feel responsive, with coyote time.</td></tr>
+        <tr><td>Three tilemap levels</td><td>One mechanic is introduced, developed and twisted.</td></tr>
+        <tr><td>Two enemy state machines</td><td>Enemies patrol, chase or attack clearly.</td></tr>
+        <tr><td>Collectibles and saved best time</td><td>Progress persists and a best score survives closing.</td></tr>
+        <tr><td>Music and effects</td><td>Music, five effects and volume sliders are present.</td></tr>
+        <tr><td>Web and Windows builds</td><td>The game is playable and export instructions work.</td></tr>
+        <tr><td>Credits and Git history</td><td>All assets are credited and every member has commits.</td></tr>
+      </tbody></table></div>
+      <div class="callout success"><strong>Checkpoint 2 pass at 15/25:</strong> controls 5, level design 5, organised and explained code 5, consistent art and sound 5, no crashes or game-breaking bugs 5.</div>
+
+      <nav class="pager" aria-label="Page navigation"><a class="prev" href="../setup/index.html"><small>Previous</small>2. Resources and setup</a><a class="next" href="../on-stage/index.html"><small>Next</small>4. On stage</a></nav>
+      <p class="footer">NBHS Programming Squad documentation · Game development guide · Training stage</p>
+    </main>
+  </div>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

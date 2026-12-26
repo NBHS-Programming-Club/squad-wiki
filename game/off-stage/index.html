@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Off stage | Game development | NBHS Programming Squad</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../../index.html"><span class="brand-mark">&lt;/&gt;</span><span>NBHS Programming Squad</span></a>
+    <nav class="focus-switch" aria-label="Focus areas"><a href="../../ml/index.html">ML &amp; AI</a><a class="current" href="../index.html">Game dev</a><a href="../../informatics/index.html">Informatics</a><a href="../../web/index.html">Web dev</a></nav>
+    <button class="menu" aria-label="Toggle table of contents" aria-expanded="false">&#9776;</button>
+  </div></header>
+  <div class="layout" id="top">
+    <aside class="sidebar" aria-label="Documentation navigation">
+      <p class="sidebar-title">Game development guide</p>
+      <ul class="toc">
+        <li><a href="../index.html">1. Start here</a></li><li><a href="../setup/index.html">2. Resources and setup</a></li><li><a href="../training/index.html">3. Training stage</a></li><li><a href="../on-stage/index.html">4. On stage</a></li><li><a class="active" href="index.html">5. Off stage</a></li><li class="sub"><a href="#unit-1">1. Linear algebra</a></li><li class="sub"><a href="#unit-2">2. Physics</a></li><li class="sub"><a href="#unit-3">3. Collisions</a></li><li class="sub"><a href="#unit-4">4. Shaders</a></li><li class="sub"><a href="#unit-5">5. Ray marching</a></li><li class="sub"><a href="#unit-6">6. Procedural generation</a></li><li class="sub"><a href="#unit-7">7. Pathfinding and AI</a></li><li class="sub"><a href="#unit-8">8. Networking</a></li><li class="sub"><a href="#unit-9">9. Software renderer</a></li><li><a href="../project/index.html">6. Projects and checkpoints</a></li><li><a href="../troubleshooting/index.html">7. Troubleshooting</a></li><li><a href="../glossary/index.html">8. Glossary</a></li>
+      </ul>
+    </aside>
+    <main id="content">
+      <div class="breadcrumbs"><a href="../../index.html">Documentation</a> / <a href="../index.html">Game development</a> / Off stage</div>
+      <p class="eyebrow">Term 4 and holidays · Advanced material</p>
+      <h1>Game Development: Off stage</h1>
+      <p class="lead">Off Stage is Term 4 and the holidays. The material is at first to third year university level. Each unit teaches the maths, builds it in small steps and ends with a project. Take units slowly. Finishing three well is better than skimming nine. Units 1 to 3 come first; after that choose freely.</p>
+
+      <h2 id="unit-1">Unit 1: Linear algebra for games</h2>
+      <p><strong>Goals:</strong> understand the maths behind every position, rotation and camera.</p>
+      <h3>Vectors</h3>
+      <p>A <strong>vector</strong> is a list of numbers: here an arrow with x and y. Adding vectors joins arrows. <code>b - a</code> is the arrow from <code>a</code> to <code>b</code>. The <strong>length</strong> comes from Pythagoras. A <strong>unit vector</strong> has length 1 and gives pure direction.</p>
+      <pre><code>var to_player = player.position - position
+var dir = to_player.normalized()</code></pre>
+      <h3>Dot product</h3>
+      <pre><code>a dot b = a_x * b_x + a_y * b_y = |a||b|cos(theta)</code></pre>
+      <p>For unit vectors the dot product is 1 when they point the same way, 0 at right angles and -1 when opposite. A guard sees you if you are within 45 degrees of where it faces:</p>
+      <pre><code>var seen = facing.dot(dir) &gt; cos(deg_to_rad(45))</code></pre>
+      <p><strong>Projection</strong> of <code>a</code> onto unit vector <code>n</code> is the part of <code>a</code> along <code>n</code>: <code>var along = a.dot(n) * n</code>. <strong>Reflection</strong> flips that part: <code>r = v - 2(v dot n)n</code>.</p>
+      <h3>Cross product in 2D</h3>
+      <p><code>a.cross(b)</code> is <code>a.x * b.y - a.y * b.x</code>. Its sign says whether b is clockwise or anticlockwise from a, so a turret knows which way to turn.</p>
+      <h3>Matrices</h3>
+      <p>A <strong>matrix</strong> is a grid of numbers that transforms vectors. Its columns are where the x and y axes end up. That fact lets you read any matrix. Multiplying matrices combines transforms, and order matters. Translate with a matrix using homogeneous coordinates. Godot's <code>Transform2D</code> stores two axis columns and an origin.</p>
+      <pre><code>var world = global_transform * local_point
+var local = global_transform.affine_inverse() * world</code></pre>
+      <div class="deliverable"><strong>Project:</strong> write your own <code>Mat3</code> class with multiply, inverse and apply. Build a solar system where moons orbit planets using only your matrices. Compare against <code>Transform2D</code>.</div>
+
+      <h2 id="unit-2">Unit 2: Physics from scratch</h2>
+      <p><strong>Goals:</strong> simulate motion without Godot's physics nodes.</p>
+      <p>Velocity is the rate of change of position and acceleration is the rate of change of velocity. A computer advances them in small time steps (<strong>numerical integration</strong>). <strong>Explicit Euler</strong> moves with the old velocity and gains energy. <strong>Semi-implicit Euler</strong> updates velocity first and behaves better:</p>
+      <pre><code>vel += acc * dt
+pos += vel * dt</code></pre>
+      <p><strong>Verlet</strong> stores the previous position instead of velocity:</p>
+      <pre><code>var next = pos + (pos - prev) * 0.99 + acc * dt * dt
+prev = pos
+pos = next</code></pre>
+      <p>The 0.99 is damping. After moving a rope or cloth, repeatedly correct each pair back to its rest length:</p>
+      <pre><code>var d = b - a
+var push = d * (1.0 - rest / d.length()) * 0.5
+a += push
+b -= push</code></pre>
+      <p>Use a fixed time step and accumulate leftover time:</p>
+      <pre><code>accum += delta
+while accum &gt;= STEP:
+	simulate(STEP)
+	accum -= STEP</code></pre>
+      <p><strong>Springs:</strong> force is <code>-k * x - c * v</code> (stiffness and damping). Too large a step makes a stiff spring explode. Find the limit by experiment, then read stability analysis and Runge-Kutta 4.</p>
+      <div class="deliverable"><strong>Project:</strong> a cloth of 20 by 20 points that tears when a link stretches too far and can be cut with the mouse.</div>
+
+      <h2 id="unit-3">Unit 3: Collision detection and response</h2>
+      <p><strong>Goals:</strong> detect overlaps and resolve them with impulses.</p>
+      <p><strong>Circles</strong> overlap when distance between centres is less than the sum of radii. Compare squared lengths to avoid a square root.</p>
+      <p>The <strong>Separating Axis Theorem</strong> says two convex shapes do not overlap if there is a line onto which their projections do not overlap. For polygons, test the normal of every edge. The smallest overlap gives collision normal and depth.</p>
+      <pre><code>var lo = INF
+var hi = -INF
+for p in points:
+	var v = p.dot(axis)
+	lo = min(lo, v)
+	hi = max(hi, v)</code></pre>
+      <p><strong>Impulse response:</strong> an impulse is an instant change in momentum. For restitution <code>e</code>, with normal pointing from <code>a</code> to <code>b</code>:</p>
+      <pre><code>var vn = (b.vel - a.vel).dot(n)
+if vn &gt; 0: return
+var j = -(1.0 + e) * vn / (a.inv_mass + b.inv_mass)
+a.vel -= n * j * a.inv_mass
+b.vel += n * j * b.inv_mass</code></pre>
+      <p>An inverse mass of 0 makes an immovable wall. Push shapes apart by a fraction of the depth to stop sinking. A grid spatial hash tests only nearby objects instead of every pair.</p>
+      <div class="deliverable"><strong>Project:</strong> a rigid body engine with rotating polygons, angular velocity, moment of inertia, contact points and friction. Read Erin Catto's <a href="https://box2d.org/publications/">Box2D publications</a>.</div>
+
+      <h2 id="unit-4">Unit 4: Shaders</h2>
+      <p><strong>Goals:</strong> program the graphics card.</p>
+      <p>A <strong>shader</strong> is a small program run thousands of times on the GPU. A vertex shader moves corners; a fragment shader chooses pixel colour.</p>
+      <pre><code>shader_type canvas_item;
+
+void fragment() {
+	COLOR = vec4(UV.x, UV.y, 0.0, 1.0);
+}</code></pre>
+      <p><code>UV</code> runs from 0 to 1 across the picture. A <strong>uniform</strong> is set from outside the shader:</p>
+      <pre><code>uniform float flash : hint_range(0.0, 1.0) = 0.0;
+vec4 tex = texture(TEXTURE, UV);
+COLOR = vec4(mix(tex.rgb, vec3(1.0), flash), tex.a);</code></pre>
+      <p><strong>Distortion</strong> reads a shifted pixel. <strong>Dissolve</strong> discards pixels below a noise threshold. <strong>Convolution</strong> combines neighbouring pixels for blur, sharpen or edge detection.</p>
+      <div class="deliverable"><strong>Projects:</strong> outline, water reflection, 2D lighting with normal maps and a CRT screen effect.</div>
+
+      <h2 id="unit-5">Unit 5: Ray marching</h2>
+      <p><strong>Goals:</strong> render 3D scenes with no models, only maths.</p>
+      <p>A <strong>signed distance function (SDF)</strong> returns distance from a point to a surface, negative inside. A sphere is <code>length(p) - r</code>. For each pixel, send a ray from the camera and step forward by the SDF value (<strong>sphere tracing</strong>):</p>
+      <pre><code>float t = 0.0;
+for (int i = 0; i &lt; 100; i++) {
+	float d = map(ro + rd * t);
+	if (d &lt; 0.001 || t &gt; 50.0) break;
+	t += d;
+}</code></pre>
+      <p>Find the surface normal from the gradient of the SDF. Diffuse light is <code>max(dot(n, light_dir), 0.0)</code>. Combine shapes with <code>min</code> (union), <code>max</code> (intersection) and <code>max(a, -b)</code> (subtraction). Repeat space with <code>mod</code>. Cast a second ray towards the light for shadows.</p>
+      <div class="deliverable"><strong>Project:</strong> an animated landscape with smooth blending, soft shadows and fog, running at 60 frames a second. Read <a href="https://iquilezles.org/articles/">Inigo Quilez's articles</a>.</div>
+
+      <h2 id="unit-6">Unit 6: Procedural generation</h2>
+      <p><strong>Goals:</strong> make content by algorithm.</p>
+      <p>A <strong>seed</strong> makes randomness repeatable. <strong>Noise</strong> is smooth randomness for terrain. <strong>Cellular automata</strong> make caves: fill cells randomly, then repeatedly make a cell wall if 5 or more of its 3 by 3 block are walls.</p>
+      <p><strong>Binary space partitioning</strong> splits a rectangle repeatedly, puts a room in each part and joins sibling parts with corridors. <strong>Wave function collapse</strong> gives each cell possible tiles, fixes the lowest entropy cell, removes incompatible neighbour options and backtracks or restarts if a cell has no options. Always validate the result by flood filling from start to exit.</p>
+      <div class="deliverable"><strong>Projects:</strong> an infinite chunked world; a dungeon generator with locks and keys that is always solvable.</div>
+
+      <h2 id="unit-7">Unit 7: Pathfinding and game AI</h2>
+      <p><strong>Goals:</strong> make opponents that plan.</p>
+      <h3>A*</h3>
+      <p>A grid is a <strong>graph</strong>. A* expands the node with the smallest <code>f = g + h</code>: g is cost so far and h estimates cost to the goal. With an admissible heuristic that never overestimates, A* returns a shortest path. For four-direction movement use Manhattan distance:</p>
+      <pre><code>var h = abs(a.x - goal.x) + abs(a.y - goal.y)</code></pre>
+      <h3>Minimax and MCTS</h3>
+      <p><strong>Minimax</strong> assumes both sides play their best. <strong>Alpha-beta pruning</strong> skips branches that cannot change the answer. <strong>Monte Carlo tree search</strong> plays many random games and balances good moves with rarely tried moves using UCB1.</p>
+      <p>Also study behaviour trees, goal oriented action planning and steering behaviours: seek, flee, separate, align and cohere.</p>
+      <div class="deliverable"><strong>Projects:</strong> Connect Four with alpha-beta, 500 boids at 60 FPS and a flow field moving a crowd to one goal.</div>
+
+      <h2 id="unit-8">Unit 8: Networking and rollback</h2>
+      <p><strong>Goals:</strong> play across two computers despite delay.</p>
+      <p><strong>Latency</strong> is message time. <strong>Packet loss</strong> is lost messages. In <strong>client-server</strong>, one machine holds the true state. In <strong>peer to peer</strong>, each machine runs the game.</p>
+      <pre><code>var peer = ENetMultiplayerPeer.new()
+peer.create_server(7777)
+multiplayer.multiplayer_peer = peer</code></pre>
+      <p>A client uses <code>peer.create_client(address, 7777)</code>. Never trust incoming data: verify the sender and validate ranges. Test only on permissioned networks; school networks may block multiplayer traffic.</p>
+      <h3>Rollback</h3>
+      <p>Rollback predicts that the other player keeps pressing the same keys, continues, and rewinds and replay if real input differs. It requires determinism, state snapshots and an input buffer:</p>
+      <pre><code>var history = {}
+history[frame] = state.duplicate(true)
+if inputs[f] != predicted[f]:
+	state = history[f].duplicate(true)
+	for i in range(f, frame):
+		step(state, inputs_for(i))</code></pre>
+      <p>Handle input delay, redundant past inputs and desync checksums.</p>
+      <div class="deliverable"><strong>Project:</strong> a two-player fighting or sumo game with rollback, tested with 150 ms artificial delay and 5% loss.</div>
+
+      <h2 id="unit-9">Unit 9: Write a software renderer</h2>
+      <p><strong>Goals:</strong> draw 3D with your own code, one pixel at a time.</p>
+      <p>Create an Image, set pixels and convert it to an ImageTexture. Project distant points smaller. With the camera looking along +z and focal length f:</p>
+      <pre><code>x' = f*x/z + W/2
+y' = -f*y/z + H/2</code></pre>
+      <p>Skip points near z zero or behind the camera. For triangles, compute edge functions in the bounding box and use barycentric coordinates to blend corner colours or texture positions. Keep a z-buffer and interpolate <code>1/z</code> for perspective-correct depth.</p>
+      <div class="deliverable"><strong>Project:</strong> load an OBJ file and render it spinning. Add rotation, back-face culling, near-plane clipping, diffuse lighting and textures. Profile then compare a compute shader, C# or C++ GDExtension implementation.</div>
+
+      <h2>Capstone</h2>
+      <p>Spend the final weeks on one large project combining at least two units.</p>
+      <div class="table-wrap"><table><thead><tr><th>Project</th><th>Units</th></tr></thead><tbody><tr><td>Destructible terrain artillery game</td><td>2, 3, 6</td></tr><tr><td>Online fighting game with rollback</td><td>3, 8</td></tr><tr><td>Ray marched exploration game</td><td>1, 5, 6</td></tr><tr><td>Strategy game with a planning opponent</td><td>6, 7</td></tr><tr><td>A small 2D engine in C++ with SDL</td><td>1, 2, 3</td></tr></tbody></table></div>
+      <p><strong>Deliverables:</strong> a working build, repository with readable history, a 4 to 8 page technical report (problem, method, maths, measurements, limits and references), and a 10 minute talk with questions.</p>
+      <div class="table-wrap"><table><thead><tr><th>Marking</th><th>Weight</th></tr></thead><tbody><tr><td>Technical depth and correctness</td><td>40%</td></tr><tr><td>Evidence: tests and measurements</td><td>25%</td></tr><tr><td>Report and talk</td><td>20%</td></tr><tr><td>Playable quality</td><td>15%</td></tr></tbody></table></div>
+
+      <h2>Further study</h2>
+      <ul><li><a href="https://thebookofshaders.com/">The Book of Shaders</a></li><li><a href="https://www.redblobgames.com/">Red Blob Games</a></li><li><a href="https://gameprogrammingpatterns.com/">Game Programming Patterns</a> by Robert Nystrom</li><li><a href="https://gafferongames.com/post/fix_your_timestep/">Fix Your Timestep</a> and Gaffer On Games</li><li><a href="https://github.com/ssloy/tinyrenderer">tinyrenderer</a></li></ul>
+
+      <nav class="pager" aria-label="Page navigation"><a class="prev" href="../on-stage/index.html"><small>Previous</small>4. On stage</a><a class="next" href="../project/index.html"><small>Next</small>6. Projects and checkpoints</a></nav>
+      <p class="footer">NBHS Programming Squad documentation · Game development · Off stage</p>
+    </main>
+  </div>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
